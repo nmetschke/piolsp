@@ -1,12 +1,16 @@
 { lib, rustPlatform }:
+let
+  cargoToml = fromTOML (builtins.readFile ./Cargo.toml);
+in
 rustPlatform.buildRustPackage {
   pname = "piolsp";
-  version = "0.2.1";
+  inherit (cargoToml.package) version;
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = lib.sources.cleanSource ./.;
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
+  cargoLock.lockFile = ./Cargo.lock;
 
   stripAllList = [ "bin" ];
 
