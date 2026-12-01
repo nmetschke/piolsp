@@ -10,8 +10,6 @@ from pathlib import Path
 
 import pdfplumber
 
-OUTFILE = Path("src/doc.rs")
-
 
 def eprint(*args, **kwargs):  # noqa: ANN002, ANN003
     print(*args, file=sys.stderr, **kwargs)
@@ -131,7 +129,17 @@ def main() -> None:
 
     directives = []
 
-    with pdfplumber.open(io.BytesIO(sys.stdin.buffer.read())) as pdf:
+    if len(sys.argv) != 3:
+        eprint("usage: python scrape_doc.py <pico_sdk_doc.pdf> <out.rs>")
+        exit(1)
+
+    pdf_path_or_fp = (
+        Path(sys.argv[1]) if sys.argv[1] != "-" else io.BytesIO(sys.stdin.buffer.read())
+    )
+
+    out_file = Path(sys.argv[2])
+
+    with pdfplumber.open(pdf_path_or_fp) as pdf:
         start_page, end_page = find_section_bounds_pdf(pdf)
 
         cur_sec = None
@@ -288,10 +296,10 @@ def main() -> None:
     )
 
     # write and format output
-    OUTFILE.write_text(
+    out_file.write_text(
         "// auto-generated, do not edit\n\n" + see_section_re.sub("", out)
     )
-    subprocess.run(["rustfmt", OUTFILE])
+    subprocess.run(["rustfmt", out_file])
 
 
 if __name__ == "__main__":

@@ -1,31 +1,31 @@
 {
-  description = "Tree-sitter grammar and queries for Raspberry Pico PIO assembly";
-
+  description = "LSP Server for Raspberry Pi PIO assembly";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-
   outputs =
     { self, ... }@inputs:
     let
-      supportedSystems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "aarch64-darwin"
-      ];
+      supportedSystems = [ "x86_64-linux" ];
       forEachSupportedSystem =
         f:
         inputs.nixpkgs.lib.genAttrs supportedSystems (
           system: f (import inputs.nixpkgs { inherit system; })
         );
-
-      mkPioLsp = pkgs: pkgs.callPackage ./package.nix { };
     in
     {
-      packages = forEachSupportedSystem (pkgs: {
-        default = mkPioLsp pkgs;
-      });
+      packages = forEachSupportedSystem (
+        pkgs:
+        let
+          packages = self.packages.${pkgs.stdenv.hostPlatform.system};
+        in
+        {
+          piolsp = pkgs.callPackage ./packages/piolsp.nix { inherit (packages) doc; };
+          doc = pkgs.callPackage ./packages/doc.nix { };
+          default = packages.piolsp;
+        }
+      );
       devShells = forEachSupportedSystem (pkgs: {
         default = pkgs.mkShell {
-          inputsFrom = [ self.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+          inputsFrom = builtins.attrValues self.packages.${pkgs.stdenv.hostPlatform.system};
 
           packages = with pkgs; [
             pioasm
@@ -35,12 +35,6 @@
             rust-analyzer
             rustfmt
             pioasm
-
-            (python3.withPackages (
-              p: with p; [
-                pdfplumber
-              ]
-            ))
           ];
         };
       });

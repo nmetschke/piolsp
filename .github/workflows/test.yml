@@ -1,17 +1,18 @@
-name: "Test"
+name: "Build and test"
 on:
-  pull_request:
-      paths:
-      - src/**
-      - tests/**
-      - Cargo.toml
-      - Cargo.lock
   push:
-      paths:
+    branches: [main]
+    paths: &push_paths
       - src/**
       - tests/**
-      - Cargo.toml
-      - Cargo.lock
+      - packages/**
+      - Cargo.*
+      - flake.*
+
+  pull_request:
+    branches: [main]
+    paths: *push_paths
+
 jobs:
   tests:
     runs-on: ubuntu-latest

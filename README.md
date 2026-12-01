@@ -4,7 +4,7 @@
 
 ## About
 
-Small [LSP](https://microsoft.github.io/language-server-protocol) Server for Raspberry Pi [PIO assembly files](https://pip-assets.raspberrypi.com/categories/609-microcontroller-boards/documents/RP-009085-KB-2-raspberry-pi-pico-c-sdk.pdf#page=56). Recommended to use in conjunction with [tree-sitter-pio](https://github.com/nmetschke/tree-sitter-pio) for syntax highlighting and other [tree-sitter](https://tree-sitter.github.io/tree-sitter) queries.
+Small [LSP](https://microsoft.github.io/language-server-protocol) Server for Raspberry Pi [PIO assembly files](https://pip-assets.raspberrypi.com/categories/609-microcontroller-boards/documents/RP-009085-KB-4-raspberry-pi-pico-c-sdk.pdf#page=56). Recommended to use in conjunction with [tree-sitter-pio](https://github.com/nmetschke/tree-sitter-pio) for syntax highlighting and other [tree-sitter](https://tree-sitter.github.io/tree-sitter) queries.
 
 ## Features
 
@@ -18,7 +18,7 @@ Small [LSP](https://microsoft.github.io/language-server-protocol) Server for Ras
 | Go to definition / references | **#**  | For .define statements and labels                                                                                                                                                       |
 | Inlay hints                   | **#**  | Instruction address / count, label address                                                                                                                                              |
 | Symbol renaming               | **#**  |                                                                                                                                                                                         |
-| Hover doc for instructions    | **#**  | Auto generated from [Raspberry Pi Pico-series C/C++ SDK](https://pip-assets.raspberrypi.com/categories/609-microcontroller-boards/documents/RP-009085-KB-2-raspberry-pi-pico-c-sdk.pdf) |
+| Hover doc for instructions    | **#**  | Auto generated from [Raspberry Pi Pico-series C/C++ SDK](https://pip-assets.raspberrypi.com/categories/609-microcontroller-boards/documents/RP-009085-KB-4-raspberry-pi-pico-c-sdk.pdf) |
 | Formatting                    | **~**  | WIP                                                                                                                                                                                     |
 | Autocomplete                  | **X**  |                                                                                                                                                                                         |
 
